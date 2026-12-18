@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escapada Punilla · Alquileres temporarios en Bialet Massé, Córdoba</title>
+<meta name="claude:search" content="Sitio web de alquileres temporarios en las sierras de Córdoba con una casa con pileta y un departamento. Muestra fotos, servicios, normas de la casa e información de la zona. Cada alojamiento tiene botones para reservar por Airbnb, Booking o directo por WhatsApp con seña. Estilo cálido y serrano, tipo landing de alojamiento rural."><meta name="description" content="Alquileres temporarios en Bialet Massé, Valle de Punilla, Córdoba. Casa con pileta para 6 personas y departamento para 4. Reservá por Airbnb, Booking o directo por WhatsApp.">
+<meta name="keywords" content="alquiler temporario Punilla, alquiler Bialet Massé, casa con pileta Córdoba, alojamiento Cosquín Rock, alquiler Carlos Paz, departamento sierras de Córdoba">
+<link rel="canonical" href="https://escapadapunilla.github.io/">
+<!-- Google Search Console: pegá acá la etiqueta de verificación, por ejemplo:
+<meta name="google-site-verification" content="CODIGO_QUE_TE_DA_GOOGLE"> -->
+<meta property="og:title" content="Escapada Punilla · Alquileres temporarios en las sierras de Córdoba">
+<meta property="og:description" content="Casa con pileta para 6 y departamento para 4 en Bialet Massé. Reservá por Airbnb, Booking o directo por WhatsApp.">
+<meta property="og:image" content="img/depto-frente.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tierra:#8a4b2a; --tierra-osc:#5e3119; --crema:#faf5ec; --arena:#efe4d2;
+    --monte:#3f5a3a; --texto:#2b2420; --gris:#6d625a;
+    --airbnb:#ff385c; --booking:#003b95; --wpp:#1fa855;
+    --radio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;color:var(--texto);background:var(--crema);line-height:1.6}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;color:var(--tierra-osc)}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--arena)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Fraunces",serif;font-weight:700;font-size:1.25rem;color:var(--tierra-osc);text-decoration:none}
+  .logo span{color:var(--monte)}
+  nav ul{display:flex;gap:24px;list-style:none}
+  nav ul a{text-decoration:none;font-weight:500;font-size:.95rem}
+  nav ul a:hover{color:var(--tierra)}
+  @media(max-width:720px){nav ul{display:none}}
+
+  /* Hero */
+  .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;
+    background:linear-gradient(180deg,rgba(30,18,10,.05) 30%,rgba(30,18,10,.75)),url("img/depto-frente.jpg") center/cover}
+  .hero .wrap{padding-bottom:64px;width:100%}
+  .hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.8rem);max-width:760px}
+  .hero p{font-size:1.15rem;max-width:620px;margin:16px 0 28px;opacity:.95}
+  .chip{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:6px 14px;border-radius:99px;font-size:.85rem;margin-bottom:18px}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-size:.98rem;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .btn-wpp{background:var(--wpp);color:#fff}
+  .btn-airbnb{background:var(--airbnb);color:#fff}
+  .btn-booking{background:var(--booking);color:#fff}
+  .btn-ghost{background:#fff;color:var(--tierra-osc)}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+
+  section{padding:80px 0}
+  .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--monte)}
+  .sec-title{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:8px 0 14px}
+  .sec-lead{color:var(--gris);max-width:640px;font-size:1.05rem}
+
+  /* Propiedades */
+  .prop{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start;margin-top:56px;background:#fff;border-radius:28px;padding:28px;box-shadow:0 2px 0 var(--arena)}
+  .prop.rev{grid-template-columns:1fr 1.25fr}
+  .prop.rev .galeria{order:2}
+  @media(max-width:880px){.prop,.prop.rev{grid-template-columns:1fr}.prop.rev .galeria{order:0}}
+  .galeria .principal{border-radius:var(--radio);overflow:hidden;aspect-ratio:4/3;background:var(--arena)}
+  .galeria .principal img{width:100%;height:100%;object-fit:cover}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+  .thumbs button{border:none;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:pointer;opacity:.75;outline:2px solid transparent;transition:opacity .15s}
+  .thumbs button.on,.thumbs button:hover{opacity:1;outline-color:var(--tierra)}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  .placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;color:var(--tierra);padding:20px;
+    background:repeating-linear-gradient(45deg,var(--arena),var(--arena) 14px,#f6ecdc 14px,#f6ecdc 28px)}
+  .placeholder strong{font-family:"Fraunces",serif;font-size:1.4rem}
+
+  .prop h3{font-size:1.8rem}
+  .ubic{color:var(--gris);font-size:.95rem;margin:4px 0 16px}
+  .datos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .datos span{background:var(--crema);border:1px solid var(--arena);padding:5px 12px;border-radius:99px;font-size:.88rem}
+  .prop ul.inc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0 0 18px}
+  .prop ul.inc li::before{content:"✓ ";color:var(--monte);font-weight:700}
+  .nota{font-size:.88rem;color:var(--tierra-osc);background:#fbeee3;border-left:3px solid var(--tierra);padding:10px 14px;border-radius:8px;margin-bottom:20px}
+  .reservar{display:flex;flex-wrap:wrap;gap:10px}
+  .reservar .btn{padding:11px 18px;font-size:.92rem}
+  .btn.off{opacity:.45;pointer-events:none}
+
+  /* Cómo reservar */
+  #como{background:var(--arena)}
+  .opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  @media(max-width:880px){.opciones{grid-template-columns:1fr}}
+  .op{background:#fff;border-radius:var(--radio);padding:26px;border-top:5px solid}
+  .op.a{border-color:var(--airbnb)} .op.b{border-color:var(--booking)} .op.w{border-color:var(--wpp)}
+  .op h3{font-size:1.3rem;margin-bottom:8px}
+  .op p{color:var(--gris);font-size:.95rem}
+  .op.w{box-shadow:0 0 0 2px var(--wpp) inset}
+  .badge{display:inline-block;background:var(--wpp);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+
+  .pasos{counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+  @media(max-width:880px){.pasos{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.pasos{grid-template-columns:1fr}}
+  .paso{background:#fff;border-radius:var(--radio);padding:22px;position:relative}
+  .paso::before{counter-increment:p;content:counter(p);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--wpp);color:#fff;font-weight:700;margin-bottom:12px}
+  .paso h4{font-size:1.02rem;margin-bottom:4px}
+  .paso p{font-size:.9rem;color:var(--gris)}
+
+  /* Zona */
+  .zona{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+  @media(max-width:880px){.zona{grid-template-columns:1fr 1fr}}
+  .zona div{background:#fff;border-radius:var(--radio);padding:20px;border:1px solid var(--arena)}
+  .zona strong{display:block;font-family:"Fraunces",serif;font-size:1.15rem;color:var(--tierra-osc)}
+  .zona span{font-size:.9rem;color:var(--gris)}
+
+  /* Normas */
+  .normas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px}
+  .normas div{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid var(--arena);font-size:.95rem}
+  .normas b{display:block;color:var(--tierra-osc)}
+
+  /* CTA final */
+  .cta{background:var(--monte);color:#fff;text-align:center;border-radius:28px;padding:56px 24px}
+  .cta h2{color:#fff;font-size:clamp(1.8rem,3.5vw,2.5rem)}
+  .cta p{opacity:.9;margin:10px auto 26px;max-width:520px}
+
+  footer{padding:40px 0;text-align:center;color:var(--gris);font-size:.88rem}
+
+  /* WhatsApp flotante */
+  .wpp-float{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wpp);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .wpp-float svg{width:32px;height:32px;fill:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Escapada <span>Punilla</span></a>
+    <ul>
+      <li><a href="#alojamientos">Alojamientos</a></li>
+      <li><a href="#como">Cómo reservar</a></li>
+      <li><a href="#experiencia">Argentine experience</a></li>
+      <li><a href="#zona">La zona</a></li>
+      <li><a href="#normas">Normas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="chip">📍 Bialet Massé · Valle de Punilla · Córdoba</span>
+    <h1>Alquileres temporarios en las sierras de Córdoba</h1>
+    <p>Casa con pileta para 6 personas y departamento para 4, a minutos de Carlos Paz y Cosquín. Reservá por Airbnb, Booking o directo conmigo por WhatsApp.</p>
+    <a class="btn btn-ghost" href="#alojamientos">Ver alojamientos</a>
+    <a class="btn btn-wpp js-wpp" data-msg="¡Hola! Quiero consultar disponibilidad para un alquiler." href="#">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+      Consultar por WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+<section id="alojamientos">
+  <div class="wrap">
+    <div class="kicker">Alojamientos</div>
+    <h2 class="sec-title">Elegí tu lugar en las sierras</h2>
+    <p class="sec-lead">Dos opciones para descansar en el Valle de Punilla: una casa de campo con pileta para grupos y familias, y un departamento práctico sobre la Ruta 38.</p>
+
+    <!-- CASA -->
+    <article class="prop" id="casa">
+      <div class="galeria" data-galeria>
+        <div class="principal">
+          <!-- Cuando tengas las fotos de la casa, reemplazá este bloque por: <img src="img/casa-1.jpg" alt="..."> y agregá las miniaturas abajo -->
+          <div class="placeholder"><strong>Fotos de la casa</strong><span>Pileta · parrilla · parque</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Escapada con pileta, parrilla y parque</h3>
+        <p class="ubic">Casa de campo · Valle de Punilla</p>
+        <div class="datos"><span>👥 Hasta 6 personas</span><span>🛏 2 habitaciones</span><span>🛁 1 baño</span><span>🏊 Pileta privada</span></div>
+        <p>Una casa pensada para el descanso y el encuentro: amplio jardín verde y pileta privada, ideal para que los chicos jueguen mientras los grandes disfrutan de un asado.</p>
+        <ul class="inc" style="margin-top:14px">
+          <li>Pileta privada</li><li>Asador / parrilla</li>
+          <li>Parque amplio</li><li>Cocina comedor</li>
+          <li>Cochera</li><li>Wi-Fi</li>
+        </ul>
+        <p class="nota"><b>Experiencia argentina (opcional, con costo adicional):</b> asado criollo completo, fernet y mate. <a href="#experiencia">Ver más · Argentine experience</a></p>
+        <div class="reservar">
+          <a class="btn btn-airbnb js-link" data-link="casaAirbnb" href="#" target="_blank" rel="noopener">Reservar en Airbnb</a>
+          <a class="btn btn-booking js-link" data-link="casaBooking" href="#" target="_blank" rel="noopener">Reservar en Booking</a>
+          <a class="btn btn-wpp js-wpp" data-msg="¡Hola! Quiero reservar la CASA CON PILETA. Fechas: ___ al ___. Somos ___ personas." href="#">Reservar directo</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- DEPARTAMENTO -->
+    <article class="prop rev" id="depto">
+      <div class="galeria" data-galeria>
+        <div class="principal"><img src="img/depto-frente.jpg" alt="Frente del departamento con jardín y cochera"></div>
+        <div class="thumbs">
+          <button class="on" data-src="img/depto-frente.jpg" data-alt="Frente con jardín y cochera"><img src="img/depto-frente.jpg" alt=""></button>
+          <button data-src="img/depto-cocina-comedor.jpg" data-alt="Cocina comedor"><img src="img/depto-cocina-comedor.jpg" alt=""></button>
+          <button data-src="img/depto-habitacion.jpg" data-alt="Habitación matrimonial"><img src="img/depto-habitacion.jpg" alt=""></button>
+          <button data-src="img/depto-cucheta.jpg" data-alt="Cucheta en la cocina comedor"><img src="img/depto-cucheta.jpg" alt=""></button>
+          <button data-src="img/depto-comedor.jpg" data-alt="Comedor con ventilador de techo"><img src="img/depto-comedor.jpg" alt=""></button>
+          <button data-src="img/depto-cocina.jpg" data-alt="Cocina con horno"><img src="img/depto-cocina.jpg" alt=""></button>
+          <button data-src="img/depto-pasillo.jpg" data-alt="Pasillo al baño"><img src="img/depto-pasillo.jpg" alt=""></button>
+        </div>
+      </div>
+      <div>
+        <h3>Departamento en las sierras</h3>
+        <p class="ubic">Sobre Ruta 38, a 100 m de la rotonda de la autovía · Bialet Massé</p>
+        <div class="datos"><span>👥 Hasta 4 personas</span><span>🛏 1 habitación + cucheta</span><span>🚗 Cochera techada</span></div>
+        <p>Práctico, cómodo y tranquilo, con acceso muy fácil para recorrer todo el Valle de Punilla.</p>
+        <ul class="inc" style="margin-top:14px">
+          <li>Cama matrimonial</li><li>Cucheta (2 personas)</li>
+          <li>Cocina con horno</li><li>Heladera con freezer</li>
+          <li>Agua caliente</li><li>Ventilador de techo</li>
+          <li>Wi-Fi</li><li>Ropa de cama incluida</li>
+          <li>Jardín y chulengo</li><li>Cochera techada</li>
+        </ul>
+        <p class="nota">Las toallas no están incluidas.</p>
+        <div class="reservar">
+          <a class="btn btn-airbnb js-link" data-link="deptoAirbnb" href="#" target="_blank" rel="noopener">Reservar en Airbnb</a>
+          <a class="btn btn-booking js-link" data-link="deptoBooking" href="#" target="_blank" rel="noopener">Reservar en Booking</a>
+          <a class="btn btn-wpp js-wpp" data-msg="¡Hola! Quiero reservar el DEPARTAMENTO. Fechas: ___ al ___. Somos ___ personas." href="#">Reservar directo</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="kicker">Cómo reservar</div>
+    <h2 class="sec-title">Tres formas de reservar</h2>
+    <p class="sec-lead">Elegí la que te quede más cómoda.</p>
+    <div class="opciones">
+      <div class="op a"><h3>Airbnb</h3><p>Reservá y pagá con tarjeta a través de Airbnb, con sus garantías y políticas de cancelación.</p></div>
+      <div class="op b"><h3>Booking.com</h3><p>Reservá desde Booking con tu cuenta y gestioná todo desde la app.</p></div>
+      <div class="op w"><span class="badge">Trato directo</span><h3>Directo por WhatsApp</h3><p>Hablás conmigo, te confirmo disponibilidad y reservás con una seña del 50%.</p></div>
+    </div>
+
+    <h3 style="margin-top:56px;font-size:1.5rem">Reserva directa, paso a paso</h3>
+    <div class="pasos">
+      <div class="paso"><h4>Escribime</h4><p>Mandame por WhatsApp las fechas, cuántas personas son y qué alojamiento te interesa.</p></div>
+      <div class="paso"><h4>Te confirmo</h4><p>Reviso disponibilidad y te paso el precio total de la estadía.</p></div>
+      <div class="paso"><h4>Seña del 50%</h4><p>Reservás transfiriendo el 50% del total. Te paso los datos por WhatsApp.</p></div>
+      <div class="paso"><h4>Resto al llegar</h4><p>El 50% restante se abona al ingresar. ¡Y a disfrutar de las sierras!</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <style>
+    #experiencia{background:var(--tierra-osc);color:#fbefe2}
+    #experiencia .kicker{color:#f2c89b}
+    #experiencia h2,#experiencia h3{color:#fff}
+    .exp-intro{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px}
+    @media(max-width:880px){.exp-intro{grid-template-columns:1fr}}
+    .exp-intro p{opacity:.92}
+    .exp-intro .es{border-left:2px solid rgba(255,255,255,.25);padding-left:24px}
+    @media(max-width:880px){.exp-intro .es{border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}}
+    .exp-items{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px 0 34px}
+    @media(max-width:880px){.exp-items{grid-template-columns:1fr}}
+    .exp-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:var(--radio);padding:24px}
+    .exp-item h3{font-size:1.35rem;margin-bottom:2px}
+    .exp-item .sub{font-size:.85rem;color:#f2c89b;margin-bottom:10px;display:block}
+    .exp-item p{font-size:.95rem;opacity:.9}
+    .exp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+    .exp-cta small{opacity:.8}
+  </style>
+  <div class="wrap">
+    <div class="kicker">Argentine experience · Experiencia argentina</div>
+    <h2 class="sec-title">Live Argentina like a local</h2>
+    <div class="exp-intro">
+      <p><b>Visiting from abroad?</b> Add a true Argentine experience to your stay. I'll prepare a traditional <i>asado</i> (Argentine barbecue) right at the house, with Fernet & Coke, mate and local flavors from the Córdoba hills. Just ask me before your arrival.</p>
+      <p class="es"><b>¿Venís de afuera?</b> Sumá a tu estadía una experiencia bien argentina: te preparo un asado criollo completo en el alojamiento, con fernet con coca, mate y lo típico de las sierras de Córdoba. Pedilo antes de tu llegada.</p>
+    </div>
+    <div class="exp-items">
+      <div class="exp-item"><h3>Asado</h3><span class="sub">Argentine barbecue · Asado criollo</span><p>Grilled slowly over wood fire, the way it's done in Argentina. A full asado, prepared for your group.</p></div>
+      <div class="exp-item"><h3>Fernet & Coke</h3><span class="sub">Córdoba's signature drink · Fernet con coca</span><p>The most famous drink in Córdoba. Learn how locals prepare it and enjoy it with your asado.</p></div>
+      <div class="exp-item"><h3>Mate</h3><span class="sub">Argentina's tradition · Mate</span><p>Share a round of mate, Argentina's traditional infusion, and learn the ritual behind it.</p></div>
+    </div>
+    <div class="exp-cta">
+      <a class="btn btn-wpp js-wpp" data-msg="Hi! I'd like to book the Argentine Experience (asado, Fernet & mate) during my stay. Dates: ___ to ___. Number of people: ___." href="#">Ask for the experience on WhatsApp</a>
+      <small>Optional · extra cost · ask for price and availability<br>Opcional · costo adicional · consultá precio y disponibilidad</small>
+    </div>
+  </div>
+</section>
+
+<section id="zona">
+  <div class="wrap">
+    <div class="kicker">La zona</div>
+    <h2 class="sec-title">En el corazón del Valle de Punilla</h2>
+    <p class="sec-lead">Bialet Massé está entre Villa Carlos Paz y Cosquín: cerca de todo, pero lejos del ruido.</p>
+    <div class="zona">
+      <div><strong>Villa Carlos Paz</strong><span>Lago San Roque, teatros y vida nocturna.</span></div>
+      <div><strong>Cosquín</strong><span>Festival de Folklore y Cosquín Rock.</span></div>
+      <div><strong>Sierras y ríos</strong><span>Balnearios, caminatas y paisajes serranos.</span></div>
+      <div><strong>Fácil acceso</strong><span>Sobre la Ruta 38 y junto a la autovía.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="normas" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Antes de reservar</div>
+    <h2 class="sec-title">Normas de la casa</h2>
+    <div class="normas">
+      <div><b>Capacidad máxima</b>Casa: 6 personas · Departamento: 4 personas.</div>
+      <div><b>Sin visitas</b>Solo pueden ingresar los huéspedes que se alojan.</div>
+      <div><b>Sin fiestas ni eventos</b>Lugares pensados para descansar.</div>
+      <div><b>Check-in / Check-out</b>Entrada desde las 15:00 · salida hasta las 10:00.</div>
+      <div><b>No fumar · Sin mascotas</b>Dentro de los alojamientos.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>¿Querés reservar?</h2>
+      <p>Escribime por WhatsApp y te respondo con la disponibilidad y el precio para tus fechas.</p>
+      <a class="btn btn-ghost js-wpp" data-msg="¡Hola! Quiero consultar disponibilidad. Fechas: ___ al ___. Somos ___ personas." href="#">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="anio"></span> Escapada Punilla · Bialet Massé, Córdoba, Argentina</div>
+</footer>
+
+<a class="wpp-float js-wpp" data-msg="¡Hola! Quiero consultar por un alquiler." href="#" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+  /* ====== CONFIGURACIÓN: cambiá estos datos ====== */
+  const CONFIG = {
+    whatsapp: "5493541290336",  // número con código de país, sin + ni espacios
+    links: {
+      casaAirbnb:   "https://www.airbnb.com.ar/rooms/1598685048247346639",
+      casaBooking:  "https://www.booking.com/hotel/ar/escapada-con-piscina-parrilla-y-un-parque-amplio.es.html",
+      deptoAirbnb:  "",   // pegá acá el link del depto en Airbnb
+      deptoBooking: ""    // pegá acá el link del depto en Booking
+    }
+  };
+  /* =============================================== */
+
+  document.querySelectorAll(".js-wpp").forEach(a => {
+    a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(a.dataset.msg || "");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+  document.querySelectorAll(".js-link").forEach(a => {
+    const url = CONFIG.links[a.dataset.link];
+    if (url) a.href = url; else { a.classList.add("off"); a.title = "Próximamente"; }
+  });
+  document.querySelectorAll("[data-galeria]").forEach(g => {
+    const main = g.querySelector(".principal img");
+    g.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {
+      main.src = b.dataset.src; main.alt = b.dataset.alt;
+      g.querySelectorAll(".thumbs button").forEach(x => x.classList.toggle("on", x === b));
+    }));
+  });
+  document.getElementById("anio").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
