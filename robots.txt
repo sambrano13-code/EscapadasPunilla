@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://escapadapunilla.github.io/sitemap.xml
+Sitemap: https://sambrano13-code.github.io/EscapadasPunilla/sitemap.xml
