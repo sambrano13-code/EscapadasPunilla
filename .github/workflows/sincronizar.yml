@@ -1,0 +1,22 @@
+name: Sincronizar disponibilidad
+on:
+  schedule:
+    - cron: "17 * * * *"   # cada hora
+  workflow_dispatch:        # botón "Run workflow" para actualizar a mano
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar calendarios de Airbnb y Booking
+        env:
+          ICAL_FEEDS: ${{ secrets.ICAL_FEEDS }}
+        run: python3 scripts/sincronizar.py
+      - name: Guardar cambios
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          git add data/disponibilidad.json
+          git diff --cached --quiet || (git commit -m "Actualizar disponibilidad" && git push)
