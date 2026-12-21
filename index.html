@@ -347,8 +347,8 @@
         <div class="cal-months" id="calMeses"></div>
         <div class="cal-moneda" role="group" aria-label="Moneda">
           <span>Ver precios en:</span>
-          <button type="button" class="on" data-moneda="usd">Dólares</button>
-          <button type="button" data-moneda="ars">Pesos</button>
+          <button type="button" class="on" data-moneda="ars">Pesos</button>
+          <button type="button" data-moneda="usd">Dólares</button>
         </div>
         <div class="cal-ley">
           <span><i style="background:var(--tierra)"></i>Tu selección</span>
@@ -554,9 +554,9 @@
     FECHAS_ESPECIALES.forEach(([a, b]) => { for (let d = new Date(a + "T00:00"); iso(d) <= b; d = addDays(d, 1)) especiales.add(iso(d)); });
 
     let prop = "casa", ocupado = {}; Object.keys(PRECIOS).forEach(p => ocupado[p] = new Set());
-    let moneda = "usd";
+    let moneda = "ars";
     const ars = v => "$\u00a0" + Math.round(v * CONFIG.dolar).toLocaleString("es-AR");
-    const corta = v => moneda === "usd" ? "US$" + v : "$" + Math.round(v * CONFIG.dolar / 1000) + "k";
+    const corta = v => moneda === "usd" ? "US$" + v : "$" + Math.round(v * CONFIG.dolar).toLocaleString("es-AR");
     let ini = null, fin = null, pax = 2;
     let base = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
 
@@ -621,7 +621,7 @@
     function resumen() {
       const p = PRECIOS[prop];
       $("resNombre").textContent = p.nombre;
-      $("resSub").textContent = `Hasta ${p.max} personas · desde US$ ${p.semana} (${ars(p.semana)}) la noche`;
+      $("resSub").textContent = `Hasta ${p.max} personas · desde ${ars(p.semana)} la noche (US$ ${p.semana})`;
       $("resPax").textContent = pax;
       $("resIn").textContent = ini ? corto(ini) : "—";
       $("resOut").textContent = fin ? corto(fin) : "—";
@@ -632,12 +632,12 @@
         const tabla = {};
         for (let d = ini; d < fin; d = addDays(d, 1)) { const v = precio(d); tabla[v] = (tabla[v] || 0) + 1; }
         const total = Object.entries(tabla).reduce((s, [v, n]) => s + v * n, 0);
-        det.innerHTML = Object.entries(tabla).map(([v, n]) => `<div><span>US$ ${v} × ${n} noche${n > 1 ? "s" : ""}</span><span>US$ ${v * n}</span></div>`).join("")
-          + `<div class="tot"><span>Total estimado (${noches} noche${noches > 1 ? "s" : ""})</span><span>US$ ${total}</span></div>`
-          + `<div class="tot" style="border-top:none;margin-top:0;padding-top:0"><span>En pesos</span><span>${ars(total)}</span></div>`
-          + `<div style="color:var(--gris);font-size:.85rem"><span>Seña 50% reservando directo</span><span style="white-space:nowrap">US$ ${Math.round(total / 2)} · ${ars(total / 2)}</span></div>`
+        det.innerHTML = Object.entries(tabla).map(([v, n]) => `<div><span>${ars(v)} × ${n} noche${n > 1 ? "s" : ""}</span><span>${ars(v * n)}</span></div>`).join("")
+          + `<div class="tot"><span>Total estimado (${noches} noche${noches > 1 ? "s" : ""})</span><span>${ars(total)}</span></div>`
+          + `<div style="color:var(--gris);font-size:.85rem"><span>En dólares</span><span>US$ ${total}</span></div>`
+          + `<div style="color:var(--gris);font-size:.85rem"><span>Seña 50% reservando directo</span><span style="white-space:nowrap">${ars(total / 2)}</span></div>`
           + `<div style="color:var(--gris);font-size:.78rem"><span>Pesos calculados a $ ${CONFIG.dolar.toLocaleString("es-AR")} por dólar</span></div>`;
-        msg += ` del ${largo(ini)} al ${largo(fin)} (${noches} noche${noches > 1 ? "s" : ""}), para ${pax} persona${pax > 1 ? "s" : ""}. En la página me figura un total estimado de US$ ${total} (${ars(total)}). ¿Está disponible?`;
+        msg += ` del ${largo(ini)} al ${largo(fin)} (${noches} noche${noches > 1 ? "s" : ""}), para ${pax} persona${pax > 1 ? "s" : ""}. En la página me figura un total estimado de ${ars(total)} (US$ ${total}). ¿Está disponible?`;
       } else if (ini) {
         det.innerHTML = `<div><span>Ahora elegí el día de salida</span></div>`;
         msg += ` con llegada el ${largo(ini)}, para ${pax} personas.`;
