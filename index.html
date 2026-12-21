@@ -524,7 +524,9 @@
   /* ====== CALENDARIO DE DISPONIBILIDAD ======
      Los días ocupados salen de data/disponibilidad.json, que se actualiza
      solo cada hora desde Airbnb y Booking (ver .github/workflows/sync.yml).
-     Para cambiar precios, editá PRECIOS acá abajo (en dólares por noche). */
+     Para cambiar precios, editá PRECIOS acá abajo (en dólares por noche, los mismos de Airbnb/Booking).
+     En la página se muestran con DESCUENTO_DIRECTO aplicado (lo que se ahorra de comisión). */
+  const DESCUENTO_DIRECTO = 0.15;   // 15% menos que en Airbnb y Booking
   const PRECIOS = {
     casa:  { nombre: "Casa con pileta y parque",   max: 6, semana: 100, finde: 110, especial: 150, msg: "la casa con pileta y parque (hasta 6)" },
     casa2: { nombre: "Casa con pileta y galería",  max: 5, semana: 85,  finde: 89,  especial: 110, msg: "la casa con pileta y galería (hasta 5)" },
@@ -555,15 +557,17 @@
 
     let prop = "casa", ocupado = {}; Object.keys(PRECIOS).forEach(p => ocupado[p] = new Set());
     let moneda = "ars";
-    const ars = v => "$\u00a0" + Math.round(v * CONFIG.dolar).toLocaleString("es-AR");
-    const corta = v => moneda === "usd" ? "US$" + v : "$" + Math.round(v * CONFIG.dolar).toLocaleString("es-AR");
+    const pesos = v => Math.round(v * CONFIG.dolar / 1000) * 1000;   // dólares → pesos, redondeado a miles
+    const fmt = n => "$\u00a0" + n.toLocaleString("es-AR");
+    const ars = v => fmt(pesos(v));
+    const corta = v => moneda === "usd" ? "US$" + v : "$" + (Math.round(v * CONFIG.dolar / 1000) * 1000).toLocaleString("es-AR");
     let ini = null, fin = null, pax = 2;
     let base = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
 
     function precio(d) {
       const p = PRECIOS[prop], k = iso(d);
-      if (especiales.has(k)) return p.especial;
-      return (d.getDay() === 5 || d.getDay() === 6) ? p.finde : p.semana;   // viernes y sábado a la noche
+      const base = especiales.has(k) ? p.especial : (d.getDay() === 5 || d.getDay() === 6) ? p.finde : p.semana;   // viernes y sábado a la noche
+      return Math.round(base * (1 - DESCUENTO_DIRECTO));
     }
     const libre = d => d >= hoy && !ocupado[prop].has(iso(d));
 
@@ -621,7 +625,8 @@
     function resumen() {
       const p = PRECIOS[prop];
       $("resNombre").textContent = p.nombre;
-      $("resSub").textContent = `Hasta ${p.max} personas · desde ${ars(p.semana)} la noche (US$ ${p.semana})`;
+      const desde = Math.round(p.semana * (1 - DESCUENTO_DIRECTO));
+      $("resSub").textContent = `Hasta ${p.max} personas · desde ${ars(desde)} la noche (US$ ${desde}) · precio directo, sin comisión de Airbnb ni Booking`;
       $("resPax").textContent = pax;
       $("resIn").textContent = ini ? corto(ini) : "—";
       $("resOut").textContent = fin ? corto(fin) : "—";
@@ -632,12 +637,14 @@
         const tabla = {};
         for (let d = ini; d < fin; d = addDays(d, 1)) { const v = precio(d); tabla[v] = (tabla[v] || 0) + 1; }
         const total = Object.entries(tabla).reduce((s, [v, n]) => s + v * n, 0);
-        det.innerHTML = Object.entries(tabla).map(([v, n]) => `<div><span>${ars(v)} × ${n} noche${n > 1 ? "s" : ""}</span><span>${ars(v * n)}</span></div>`).join("")
-          + `<div class="tot"><span>Total estimado (${noches} noche${noches > 1 ? "s" : ""})</span><span>${ars(total)}</span></div>`
+        const totalArs = Object.entries(tabla).reduce((s, [v, n]) => s + pesos(v) * n, 0);
+        det.innerHTML = Object.entries(tabla).map(([v, n]) => `<div><span>${ars(v)} × ${n} noche${n > 1 ? "s" : ""}</span><span>${fmt(pesos(v) * n)}</span></div>`).join("")
+          + `<div class="tot"><span>Total estimado (${noches} noche${noches > 1 ? "s" : ""})</span><span>${fmt(totalArs)}</span></div>`
+          + `<div style="color:var(--monte);font-size:.85rem;font-weight:700"><span>Precio directo: ${Math.round(DESCUENTO_DIRECTO * 100)}% menos que en Airbnb y Booking</span></div>`
           + `<div style="color:var(--gris);font-size:.85rem"><span>En dólares</span><span>US$ ${total}</span></div>`
-          + `<div style="color:var(--gris);font-size:.85rem"><span>Seña 50% reservando directo</span><span style="white-space:nowrap">${ars(total / 2)}</span></div>`
+          + `<div style="color:var(--gris);font-size:.85rem"><span>Seña 50% reservando directo</span><span style="white-space:nowrap">${fmt(Math.round(totalArs / 2000) * 1000)}</span></div>`
           + `<div style="color:var(--gris);font-size:.78rem"><span>Pesos calculados a $ ${CONFIG.dolar.toLocaleString("es-AR")} por dólar</span></div>`;
-        msg += ` del ${largo(ini)} al ${largo(fin)} (${noches} noche${noches > 1 ? "s" : ""}), para ${pax} persona${pax > 1 ? "s" : ""}. En la página me figura un total estimado de ${ars(total)} (US$ ${total}). ¿Está disponible?`;
+        msg += ` del ${largo(ini)} al ${largo(fin)} (${noches} noche${noches > 1 ? "s" : ""}), para ${pax} persona${pax > 1 ? "s" : ""}. En la página me figura un total estimado de ${fmt(totalArs)} (US$ ${total}) con precio directo. ¿Está disponible?`;
       } else if (ini) {
         det.innerHTML = `<div><span>Ahora elegí el día de salida</span></div>`;
         msg += ` con llegada el ${largo(ini)}, para ${pax} personas.`;
