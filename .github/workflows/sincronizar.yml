@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Bajar calendarios de Airbnb y Booking
         env:
-          ICAL_FEEDS: ${{ secrets.ICAL_FEEDS }}
+          ICAL_FEEDS: ${{ secrets.CALENDARY }}
         run: python3 scripts/sincronizar.py
       - name: Guardar cambios
         run: |
