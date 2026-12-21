@@ -163,7 +163,7 @@
   <div class="wrap">
     <div class="kicker">Alojamientos</div>
     <h2 class="sec-title">Elegí tu lugar en las sierras</h2>
-    <p class="sec-lead">Dos opciones para descansar en el Valle de Punilla: una casa de campo con pileta para grupos y familias, y un departamento práctico sobre la Ruta 38.</p>
+    <p class="sec-lead">Tres opciones para descansar en el Valle de Punilla: dos casas con pileta para grupos y familias, y un departamento práctico sobre la Ruta 38.</p>
 
     <!-- CASA -->
     <article class="prop" id="casa">
@@ -234,6 +234,42 @@
         </div>
       </div>
     </article>
+
+    <!-- CASA 2 -->
+    <article class="prop" id="casa2">
+      <div class="galeria" data-galeria>
+        <div class="principal"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.04.jpeg" alt="Pileta de la casa con galería"></div>
+        <div class="thumbs">
+          <button class="on" data-src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.04.jpeg" data-alt="Pileta y parque"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.04.jpeg" alt=""></button>
+          <button data-src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.03%201.jpeg" data-alt="Asador y mesa bajo el árbol"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.03%201.jpeg" alt=""></button>
+          <button data-src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.01.jpeg" data-alt="Galería extensa"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.01.jpeg" alt=""></button>
+          <button data-src="img/WhatsApp%20Image%202026-12-20%20at%2012.24.54.jpeg" data-alt="Cocina comedor"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.24.54.jpeg" alt=""></button>
+          <button data-src="img/WhatsApp%20Image%202026-12-20%20at%2012.24.54%202.jpeg" data-alt="Cocina"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.24.54%202.jpeg" alt=""></button>
+          <button data-src="img/WhatsApp%20Image%202026-12-20%20at%2012.24.54%203.jpeg" data-alt="Dormitorio matrimonial"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.24.54%203.jpeg" alt=""></button>
+          <button data-src="img/WhatsApp%20Image%202026-12-20%20at%2012.24.53.jpeg" data-alt="Habitación con cucheta y cama"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.24.53.jpeg" alt=""></button>
+          <button data-src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.03.jpeg" data-alt="Frente de la casa"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.03.jpeg" alt=""></button>
+          <button data-src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.03%203.jpeg" data-alt="Patio con plantas"><img src="img/WhatsApp%20Image%202026-12-20%20at%2012.25.03%203.jpeg" alt=""></button>
+        </div>
+      </div>
+      <div>
+        <h3>Casa con pileta, asador y galería</h3>
+        <p class="ubic">Calle Los Paraísos · Bialet Massé</p>
+        <div class="datos"><span>👥 Hasta 5 personas</span><span>🛏 2 dormitorios</span><span>🛁 1 baño</span><span>🏊 Pileta</span></div>
+        <p>Casa tranquila con galería extensa, patio con cochera y un asador con mesa a la sombra, a pasos de la pileta.</p>
+        <ul class="inc" style="margin-top:14px">
+          <li>Pileta</li><li>Asador con mesa</li>
+          <li>Galería extensa</li><li>Cocina comedor</li>
+          <li>Patio con cochera</li><li>TV y ventilador</li>
+          <li>Cama matrimonial</li><li>Cucheta + 1 cama</li>
+        </ul>
+        <p class="nota">No tiene Wi-Fi. Ropa de cama y toallas no incluidas. Máximo 5 personas, no se aceptan visitas.</p>
+        <div class="reservar">
+          <a class="btn btn-airbnb js-link" data-link="casa2Airbnb" href="#" target="_blank" rel="noopener">Reservar en Airbnb</a>
+          <a class="btn btn-booking js-link" data-link="casa2Booking" href="#" target="_blank" rel="noopener">Reservar en Booking</a>
+          <a class="btn btn-wpp" href="#disponibilidad" data-ver-cal="casa2">Ver fechas y precios</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -285,6 +321,9 @@
     .resumen .alt{display:flex;gap:8px;margin-top:10px}
     .resumen .alt .btn{padding:9px 10px;font-size:.84rem}
     .aviso{font-size:.78rem;color:var(--gris);margin-top:12px}
+    .cal-moneda{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.85rem;color:var(--gris)}
+    .cal-moneda button{border:1px solid var(--arena);background:#fff;padding:5px 12px;border-radius:99px;font:inherit;cursor:pointer;color:var(--tierra-osc)}
+    .cal-moneda button.on{background:var(--monte);border-color:var(--monte);color:#fff}
     .cal-msg{font-size:.85rem;color:var(--tierra);min-height:1.2em;margin-top:8px}
   </style>
   <div class="wrap">
@@ -293,7 +332,8 @@
     <p class="sec-lead">Mirá qué días están libres y cuánto sale aproximadamente tu estadía. Después confirmamos todo por WhatsApp.</p>
 
     <div class="cal-tabs" role="tablist">
-      <button class="on" data-prop="casa">Casa con pileta · hasta 6</button>
+      <button class="on" data-prop="casa">Casa con pileta y parque · hasta 6</button>
+      <button data-prop="casa2">Casa con pileta y galería · hasta 5</button>
       <button data-prop="depto">Departamento · hasta 4</button>
     </div>
 
@@ -305,10 +345,15 @@
           <button id="calNext" aria-label="Mes siguiente">›</button>
         </div>
         <div class="cal-months" id="calMeses"></div>
+        <div class="cal-moneda" role="group" aria-label="Moneda">
+          <span>Ver precios en:</span>
+          <button type="button" class="on" data-moneda="usd">Dólares</button>
+          <button type="button" data-moneda="ars">Pesos</button>
+        </div>
         <div class="cal-ley">
           <span><i style="background:var(--tierra)"></i>Tu selección</span>
           <span><i style="background:#e6ddd4"></i>Ocupado (tachado)</span>
-          <span style="color:var(--tierra);font-weight:700">US$ en rojo = fecha especial</span>
+          <span style="color:var(--tierra);font-weight:700">Precio en rojo = fecha especial</span>
         </div>
         <div class="cal-msg" id="calMsg"></div>
       </div>
@@ -449,11 +494,14 @@
   /* ====== CONFIGURACIÓN: cambiá estos datos ====== */
   const CONFIG = {
     whatsapp: "5493541290336",  // número con código de país, sin + ni espacios
+    dolar: 1600,                // cotización para mostrar los precios en pesos
     links: {
       casaAirbnb:   "https://www.airbnb.com.ar/rooms/1598685048247346639",
       casaBooking:  "https://www.booking.com/hotel/ar/escapada-con-piscina-parrilla-y-un-parque-amplio.es.html",
       deptoAirbnb:  "https://www.airbnb.com.ar/rooms/1843152650994987008",
-      deptoBooking: "https://www.booking.com/searchresults.es.html?dest_id=17897707&dest_type=hotel"
+      deptoBooking: "https://www.booking.com/searchresults.es.html?dest_id=17897707&dest_type=hotel",
+      casa2Airbnb:  "https://www.airbnb.com.ar/rooms/1845149446982316071",
+      casa2Booking: "https://www.booking.com/searchresults.es.html?dest_id=17916514&dest_type=hotel"
     }
   };
   /* =============================================== */
@@ -478,8 +526,9 @@
      solo cada hora desde Airbnb y Booking (ver .github/workflows/sync.yml).
      Para cambiar precios, editá PRECIOS acá abajo (en dólares por noche). */
   const PRECIOS = {
-    casa:  { nombre: "Casa con pileta",  max: 6, semana: 100, finde: 110, especial: 150 },
-    depto: { nombre: "Departamento",     max: 4, semana: 75,  finde: 85,  especial: 130 }
+    casa:  { nombre: "Casa con pileta y parque",   max: 6, semana: 100, finde: 110, especial: 150, msg: "la casa con pileta y parque (hasta 6)" },
+    casa2: { nombre: "Casa con pileta y galería",  max: 5, semana: 85,  finde: 89,  especial: 110, msg: "la casa con pileta y galería (hasta 5)" },
+    depto: { nombre: "Departamento",               max: 4, semana: 75,  finde: 85,  especial: 130, msg: "el departamento (hasta 4)" }
   };
   // Noches con precio especial (fiestas, festivales, Cosquín Rock). Formato AAAA-MM-DD.
   const FECHAS_ESPECIALES = [
@@ -504,7 +553,10 @@
     const especiales = new Set();
     FECHAS_ESPECIALES.forEach(([a, b]) => { for (let d = new Date(a + "T00:00"); iso(d) <= b; d = addDays(d, 1)) especiales.add(iso(d)); });
 
-    let prop = "casa", ocupado = { casa: new Set(), depto: new Set() };
+    let prop = "casa", ocupado = {}; Object.keys(PRECIOS).forEach(p => ocupado[p] = new Set());
+    let moneda = "usd";
+    const ars = v => "$\u00a0" + Math.round(v * CONFIG.dolar).toLocaleString("es-AR");
+    const corta = v => moneda === "usd" ? "US$" + v : "$" + Math.round(v * CONFIG.dolar / 1000) + "k";
     let ini = null, fin = null, pax = 2;
     let base = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
 
@@ -546,12 +598,12 @@
         else if (ocup && !sirveSalida) b.classList.add("ocup");
         else if (sirveSalida) b.classList.add("solo-salida");
         if (especiales.has(k)) b.classList.add("fest");
-        b.innerHTML = `<b>${dd.getDate()}</b><small>${pasado || ocup ? "" : "$" + precio(dd)}</small>`;
+        b.innerHTML = `<b>${dd.getDate()}</b><small>${pasado || ocup ? "" : corta(precio(dd))}</small>`;
         b.disabled = pasado || (ocup && !sirveSalida);
         if (ini && k === iso(ini)) b.classList.add("ini");
         if (fin && k === iso(fin)) b.classList.add("fin");
         if (ini && fin && dd > ini && dd < fin) b.classList.add("rango");
-        b.setAttribute("aria-label", corto(dd) + (ocup ? ", ocupado" : ", US$ " + precio(dd)));
+        b.setAttribute("aria-label", corto(dd) + (ocup ? ", ocupado" : ", US$ " + precio(dd) + ", " + ars(precio(dd))));
         b.addEventListener("click", () => click(dd));
         g.appendChild(b);
       }
@@ -569,12 +621,12 @@
     function resumen() {
       const p = PRECIOS[prop];
       $("resNombre").textContent = p.nombre;
-      $("resSub").textContent = `Hasta ${p.max} personas · desde US$ ${p.semana} la noche`;
+      $("resSub").textContent = `Hasta ${p.max} personas · desde US$ ${p.semana} (${ars(p.semana)}) la noche`;
       $("resPax").textContent = pax;
       $("resIn").textContent = ini ? corto(ini) : "—";
       $("resOut").textContent = fin ? corto(fin) : "—";
       const det = $("resDetalle");
-      let msg = `¡Hola! Quiero consultar por el ${prop === "casa" ? "alquiler de la casa con pileta" : "departamento"}`;
+      let msg = `¡Hola! Quiero consultar por ${p.msg}`;
       if (ini && fin) {
         const noches = Math.round((fin - ini) / 864e5);
         const tabla = {};
@@ -582,8 +634,10 @@
         const total = Object.entries(tabla).reduce((s, [v, n]) => s + v * n, 0);
         det.innerHTML = Object.entries(tabla).map(([v, n]) => `<div><span>US$ ${v} × ${n} noche${n > 1 ? "s" : ""}</span><span>US$ ${v * n}</span></div>`).join("")
           + `<div class="tot"><span>Total estimado (${noches} noche${noches > 1 ? "s" : ""})</span><span>US$ ${total}</span></div>`
-          + `<div style="color:var(--gris);font-size:.85rem"><span>Seña 50% reservando directo</span><span>US$ ${Math.round(total / 2)}</span></div>`;
-        msg += ` del ${largo(ini)} al ${largo(fin)} (${noches} noche${noches > 1 ? "s" : ""}), para ${pax} persona${pax > 1 ? "s" : ""}. En la página me figura un total estimado de US$ ${total}. ¿Está disponible?`;
+          + `<div class="tot" style="border-top:none;margin-top:0;padding-top:0"><span>En pesos</span><span>${ars(total)}</span></div>`
+          + `<div style="color:var(--gris);font-size:.85rem"><span>Seña 50% reservando directo</span><span style="white-space:nowrap">US$ ${Math.round(total / 2)} · ${ars(total / 2)}</span></div>`
+          + `<div style="color:var(--gris);font-size:.78rem"><span>Pesos calculados a $ ${CONFIG.dolar.toLocaleString("es-AR")} por dólar</span></div>`;
+        msg += ` del ${largo(ini)} al ${largo(fin)} (${noches} noche${noches > 1 ? "s" : ""}), para ${pax} persona${pax > 1 ? "s" : ""}. En la página me figura un total estimado de US$ ${total} (${ars(total)}). ¿Está disponible?`;
       } else if (ini) {
         det.innerHTML = `<div><span>Ahora elegí el día de salida</span></div>`;
         msg += ` con llegada el ${largo(ini)}, para ${pax} personas.`;
@@ -602,6 +656,11 @@
       prop = b.dataset.prop; ini = fin = null; pax = Math.min(pax, PRECIOS[prop].max);
       $("calMsg").textContent = ""; dibujar(); resumen();
     }));
+    document.querySelectorAll("[data-moneda]").forEach(b => b.addEventListener("click", () => {
+      moneda = b.dataset.moneda;
+      document.querySelectorAll("[data-moneda]").forEach(x => x.classList.toggle("on", x === b));
+      dibujar();
+    }));
     $("calPrev").addEventListener("click", () => { base = new Date(base.getFullYear(), base.getMonth() - 1, 1); dibujar(); });
     $("calNext").addEventListener("click", () => { base = new Date(base.getFullYear(), base.getMonth() + 1, 1); dibujar(); });
     $("paxMenos").addEventListener("click", () => { pax = Math.max(1, pax - 1); resumen(); });
@@ -617,7 +676,7 @@
           const r = await fetch(u + "?v=" + Date.now(), { cache: "no-store" });
           if (!r.ok) continue;
           const j = await r.json();
-          for (const p of ["casa", "depto"]) {
+          for (const p of Object.keys(PRECIOS)) {
             const s = new Set();
             (j[p] || []).forEach(([a, b]) => { for (let d = new Date(a + "T00:00"); iso(d) < b; d = addDays(d, 1)) s.add(iso(d)); });
             ocupado[p] = s;
