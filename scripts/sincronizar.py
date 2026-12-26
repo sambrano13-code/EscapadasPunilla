@@ -18,6 +18,8 @@ def fecha(valor):
 for prop, urls in feeds.items():
     rangos = []
     for url in urls:
+        if "airbnb" in url:
+            continue  # cuenta de Airbnb dada de baja: solo se usa Booking
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 EscapadaPunilla-sync"})
             texto = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
